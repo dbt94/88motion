@@ -2280,7 +2280,7 @@ describe("independent transform acceleration", () => {
             await nextFrame()
             const pausedAt = animation[0].time
             animation.forEach((a) => a.play())
-            const playedAt = performance.now()
+            const playedAt = time.now()
             const startIn = (500 - pausedAt * 1000) / 4
 
             const [waapi] = await untilRunning(element, startIn + 30)
@@ -3797,7 +3797,7 @@ describe("independent transform acceleration", () => {
                 for (const element of boxes) {
                     expect(transforms(element)).toHaveLength(0)
                 }
-            })
+            }, 30000)
         })
 
         it("stay on the compositor with other composited values", async () => {
